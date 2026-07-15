@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Businesses For Sale Scraper Output",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "dataset": {
+            "title": "Extracted Businesses",
+            "type": "string",
+            "description": "Dataset containing scraped business listings",
+            "template": "default"
+        }
+    }
+}

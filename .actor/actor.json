@@ -1,0 +1,48 @@
+{
+    "actorSpecification": 1,
+    "name": "businesses-for-sale-scraper",
+    "title": "Businesses For Sale Scraper",
+    "description": "Scrape business listings, asking prices, cash flow, and turnover data from BusinessesForSale.com. Ideal for private equity and M&A intelligence.",
+    "version": "1.0",
+    "isPublic": true,
+    "seoTitle": "BusinessesForSale Scraper: Extract M&A Targets & Financials",
+    "seoDescription": "Scrape BusinessesForSale.com to extract detailed listings, asking prices, revenue, and cash flow metrics. Perfect for private equity and business brokers.",
+    "categories": ["REAL_ESTATE", "DATA_EXTRACTION", "FINANCE"],
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 2048
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "../Dockerfile",
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 4096,
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingEvents": [
+        {
+            "eventName": "apify-actor-start",
+            "pricePerEvent": 0.00005,
+            "description": "Charged once when Actor starts"
+        },
+        {
+            "eventName": "lead-extracted",
+            "pricePerEvent": 0.002,
+            "description": "Charged per listing extracted"
+        }
+    ],
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Extracted Businesses Dataset",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": ["title", "location", "askingPrice", "turnover", "netProfit", "url"]
+                    }
+                }
+            }
+        }
+    }
+}
